@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>À propos de NetFlin</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at 50% 0, #5a141a, #141414 60%); color: #eee; font: 14px "Avenir Next", "Segoe UI", sans-serif; user-select: none; }
+  svg { width: 104px; height: 104px; filter: drop-shadow(0 12px 28px #d32f2788); }
+  h1 { margin: 18px 0 4px; font-size: 38px; font-weight: 800; letter-spacing: -.045em; }
+  h1 em { font-style: normal; color: #ff4a3d; }
+  p { margin: 4px 32px; color: #aaa; }
+  #version { margin: 14px; padding: 5px 16px; border: 1px solid #fff3; border-radius: 99px; color: #eee; user-select: text; }
+  button { margin-top: 14px; padding: 10px 22px; border: 0; border-radius: 99px; background: #d32f27; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  #status { min-height: 40px; margin-top: 12px; }
+  footer { margin-top: 24px; font-size: 11px; color: #777; }
+</style>
+</head>
+<body>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="nf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a45"/><stop offset="1" stop-color="#a80f1c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#nf)"/><path d="M20 16c0-3 2.5-4.200 5-3 12 5 22 11 27 16 2.200 2.200 2 4.200-.5 5.800L26 51c-3 1.800-6 .2-6-3z" fill="#fff"/><path d="M17 45c10-1 19-7 23-19-1 13-7 22-20 27z" fill="url(#nf)"/></svg>
+  <h1>net<em>flin</em></h1>
+  <p>Votre médiathèque personnelle</p>
+  <div id="version">Version…</div>
+  <p id="system"></p>
+  <button id="check">Rechercher une mise à jour</button>
+  <p id="status" role="status"></p>
+  <label><input type="checkbox" id="auto"> Vérifier automatiquement</label>
+  <footer>
+    <p>Lecture assurée par Electron et FFmpeg.</p>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+  <script>
+    const el = (id) => document.getElementById(id);
+    function show(u) {
+      el('status').textContent = {
+        checking: 'Recherche en cours…',
+        downloading: 'Téléchargement de la version ' + u.version + ' : ' + u.percent + ' %',
+        ready: 'La version ' + u.version + ' est prête à être installée.',
+        manual: 'La version ' + u.version + ' est disponible.',
+        current: 'Vous avez la dernière version.',
+        dev: 'Les mises à jour fonctionnent uniquement dans l’application installée.',
+        unset: 'La recherche de mises à jour n’est pas encore configurée.',
+        error: 'Impossible de vérifier. Contrôlez votre connexion.',
+      }[u.status] || '';
+      el('check').disabled = u.status === 'checking' || u.status === 'downloading';
+      el('check').textContent = u.status === 'ready' ? 'Redémarrer et installer' : u.status === 'manual' ? 'Télécharger' : 'Rechercher une mise à jour';
+      el('check').onclick = () => (u.status === 'ready' || u.status === 'manual' ? window.api.applyUpdate() : window.api.checkUpdate());
+    }
+    window.api.onUpdate(show);
+    window.api.getUpdate().then(show);
+    window.api.aboutInfo().then((i) => {
+      el('version').textContent = 'Version ' + i.version;
+      el('system').textContent = i.system + ' · Electron ' + i.electron;
+      el('auto').checked = i.auto;
+    });
+    el('auto').onchange = () => window.api.setPrefs({ autoUpdate: el('auto').checked });
+    window.onkeydown = (e) => { if (e.key === 'Escape') window.close(); };
+  </script>
+</body>
+</html>
