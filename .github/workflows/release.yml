@@ -1,0 +1,21 @@
+name: Publier NetFlin
+on: workflow_dispatch # lancement avec le bouton « Run workflow »
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # une plateforme après l'autre, pour une seule release
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # fourni par GitHub, rien à créer
