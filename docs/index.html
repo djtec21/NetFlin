@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetFlin : votre médiathèque sur Mac et Windows</title>
+<meta name="description" content="Médiathèque vidéo personnelle pour Mac et Windows, sans serveur à installer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d32f27'/><path d='M22 16l30 16-30 18z' fill='white'/></svg>">
+<style>
+  :root { color-scheme: light; --bg: #faf8f8; --card: #fff; --text: #191516; --muted: #6b6264; --line: #0000001a; --red: #d32f27; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #141414; --card: #1e1e1e; --text: #f1eeee; --muted: #a39c9d; --line: #ffffff1c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--red); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 64px 0 40px; text-align: center; background: radial-gradient(60% 70% at 50% 0, #d32f2740, transparent); }
+  header svg { width: 88px; height: 88px; filter: drop-shadow(0 12px 24px #d32f2766); }
+  h1 { margin: 12px 0 0; font-size: clamp(44px, 8vw, 72px); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; }
+  h1 em { font-style: normal; color: var(--red); }
+  h2 { margin: 72px 0 24px; font-size: 28px; }
+  .lead { max-width: 36em; margin: 12px auto 28px; color: var(--muted); font-size: 20px; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn { padding: 13px 26px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--text); font-weight: 600; text-decoration: none; }
+  .btn.main { border-color: var(--red); background: var(--red); color: #fff; }
+  img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 50px #0005; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .card h3 { margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); }
+  pre { overflow-x: auto; padding: 14px; border-radius: 10px; background: #000; color: #fff; font-size: 14px; }
+  footer { margin-top: 80px; padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a45"/><stop offset="1" stop-color="#a80f1c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M20 16c0-3 2.500-4.200 5-3 12 5 22 11 27 16 2.200 2.200 2 4.200-.5 5.800L26 51c-3 1.800-6 .2-6-3z" fill="#fff"/><path d="M17 45c10-1 19-7 23-19-1 13-7 22-20 27z" fill="url(#g)"/></svg>
+  <h1>net<em>flin</em></h1>
+  <p class="lead">Vos films et vos séries, présentés comme sur une plateforme de streaming. Sur votre ordinateur, sans serveur à installer.</p>
+  <div class="buttons">
+    <a class="btn main" id="win" href="https://github.com/djtec21/NetFlin/releases/latest">Télécharger pour Windows</a>
+    <a class="btn main" id="mac" href="https://github.com/djtec21/NetFlin/releases/latest">Télécharger pour Mac (puce Apple)</a>
+    <a class="btn" href="https://github.com/djtec21/NetFlin">Voir le code</a>
+  </div>
+  <p id="version" class="lead"></p>
+</header>
+
+<main class="wrap">
+  <img src="accueil.png" alt="Accueil de NetFlin" onerror="this.remove()">
+
+  <h2>Ce que fait NetFlin</h2>
+  <div class="grid">
+    <div class="card"><h3>Des fiches complètes</h3><p>Affiches, résumés, acteurs et notes récupérés sur TMDB.</p></div>
+    <div class="card"><h3>Rangé à votre façon</h3><p>Films, séries par saison et catégories personnalisées.</p></div>
+    <div class="card"><h3>Un lecteur complet</h3><p>Pistes audio, sous-titres, image dans l’image et conversion avec FFmpeg.</p></div>
+    <div class="card"><h3>Reprenez où vous étiez</h3><p>Progression, vu ou non vu, notes et favoris du pouce.</p></div>
+  </div>
+
+  <h2>Aperçu</h2>
+  <div class="grid">
+    <img src="../screenhost/bibliotheque.png" alt="Bibliothèque" loading="lazy" onerror="this.remove()">
+    <img src="../screenhost/fiche.png" alt="Fiche d’un film" loading="lazy" onerror="this.remove()">
+    <img src="../screenhost/serie.png" alt="Fiche d’une série" loading="lazy" onerror="this.remove()">
+    <img src="../screenhost/lecteur.png" alt="Lecteur vidéo" loading="lazy" onerror="this.remove()">
+  </div>
+  <p><small>Contenus fictifs à titre d’illustration.</small></p>
+
+  <h2>Première ouverture</h2>
+  <div class="grid">
+    <div class="card"><h3>Windows</h3><p>Si un avertissement apparaît, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p></div>
+    <div class="card"><h3>macOS</h3><p>L’application n’est pas certifiée par Apple. Glissez-la dans Applications, puis lancez dans le Terminal, seulement si vous lui faites confiance :</p><pre>xattr -cr /Applications/NetFlin.app</pre></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</footer>
+
+<script>
+  // Liens directs vers la dernière version ; sinon les boutons ouvrent la page Releases
+  fetch('https://api.github.com/repos/djtec21/NetFlin/releases/latest')
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((release) => {
+      for (const [id, ext] of [['win', '.exe'], ['mac', '.dmg']]) {
+        const file = release.assets.find((a) => a.name.endsWith(ext));
+        if (file) document.getElementById(id).href = file.browser_download_url;
+      }
+      document.getElementById('version').textContent = 'Dernière version : ' + release.tag_name.replace(/^v/, '');
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
