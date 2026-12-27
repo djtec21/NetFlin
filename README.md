@@ -55,6 +55,16 @@ L’application n’est pas signée, un avertissement s’affiche donc à la pre
 - **Windows** : cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
 - **macOS** : ouvrez Réglages Système > Confidentialité et sécurité, puis « Ouvrir quand même ».
 
+### Première ouverture sur macOS
+
+L’application n’est pas certifiée par Apple. Glissez-la dans Applications, puis lancez dans le Terminal :
+
+```bash
+xattr -cr /Applications/NetFlin.app
+```
+
+Cette commande contourne une protection de macOS : ne l’exécutez que si vous faites confiance à l’application.
+
 ## Premiers pas
 
 1. Dans **Réglages > Bibliothèques**, ajoutez vos dossiers.
