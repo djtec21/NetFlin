@@ -23,7 +23,7 @@ NetFlin parcourt les dossiers vidéo de votre ordinateur, récupère affiches et
 - Pistes audio et sous-titres (intégrés ou externes), avec langues par défaut.
 - Liste des épisodes, épisode suivant, image dans l’image et plein écran.
 
-<<<<<<< HEAD
+
 ![Accueil de NetFlin](screenhost/accueil.png)
 
 ![Bibliothèque](screenhost/bibliotheque.png)
@@ -32,7 +32,7 @@ NetFlin parcourt les dossiers vidéo de votre ordinateur, récupère affiches et
 
 ![Fiche de série](screenhost/serie.png)
 
-![Réglage de NetFlin](screenhost/reglage.png)
+![Réglage de NetFlin](screenhost/reglages.png)
 
 ## Installation
 
@@ -43,7 +43,6 @@ Téléchargez la dernière version sur la page [Releases](https://github.com/djt
 
 Téléchargez la dernière version sur la page [Releases](https://github.com/djtec21/NetFlin/releases/latest).
 
->>>>>>> 75804f2b2a7c58bdb3d7eeeb6e69d344f46698e7
 | Système | Fichier |
 |---|---|
 | Windows | `.exe` |
@@ -65,12 +64,12 @@ L’application n’est pas signée, un avertissement s’affiche donc à la pre
 
 ```
 Films/
-  Die Hard (1988).mkv
-  Die Hard (1988).fr.srt
+  Media01.mkv
+  Media01.fr.srt
 Series/
-  The Last of Us/
+  Ma série/
     Saison 1/
-      The Last of Us S01E01.mkv
+      Ma serie S01E01.mkv
 ```
 
 Formats reconnus : MP4, M4V, MKV, MOV, WebM, AVI, MPG, MPEG, WMV, TS et FLV.
