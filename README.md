@@ -129,8 +129,4 @@ build/      icône de l'application
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-<<<<<<< HEAD
 La lecture et la conversion des vidéos reposent sur [FFmpeg](https://ffmpeg.org).
-=======
-La lecture et la conversion des vidéos reposent sur [FFmpeg](https://ffmpeg.org).
->>>>>>> 75804f2b2a7c58bdb3d7eeeb6e69d344f46698e7
