@@ -34,6 +34,8 @@ NetFlin parcourt les dossiers vidéo de votre ordinateur, récupère affiches et
 
 ![Réglage de NetFlin](screenhost/reglages.png)
 
+![Lecteur de NetFlin](screenhost/lecteur.png)
+
 ## Installation
 
 Téléchargez la dernière version sur la page [Releases](https://github.com/djtec21/NetFlin/releases/latest).

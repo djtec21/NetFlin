@@ -1,6 +1,6 @@
 {
   "name": "NetFlin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Médiathèque vidéo locale pour Mac et Windows",
   "author": "djtec21",
   "main": "electron/main.cjs",
