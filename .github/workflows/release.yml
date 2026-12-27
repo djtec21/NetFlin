@@ -3,10 +3,20 @@ on: workflow_dispatch # lancement avec le bouton « Run workflow »
 permissions:
   contents: write
 jobs:
+  prepare: # crée le brouillon une seule fois, avant les compilations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          gh release view "$TAG" || gh release create "$TAG" --draft --title "${TAG#v}" --notes ""
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   build:
+    needs: prepare
     strategy:
       fail-fast: false
-      max-parallel: 1 # une plateforme après l'autre, pour une seule release
+      max-parallel: 1
       matrix:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
