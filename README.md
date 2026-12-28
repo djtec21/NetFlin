@@ -113,32 +113,3 @@ L’application contacte TMDB pour les fiches (avec les titres à rechercher) et
 ## Développement
 
 Construit avec [Electron](https://www.electronjs.org), [React](https://react.dev), [Vite](https://vite.dev) et FFmpeg. Node.js 22.12 ou plus récent est nécessaire.
-
-```bash
-git clone https://github.com/djtec21/NetFlin.git
-cd NetFlin
-npm install
-npm run dev     # lance l'application en développement
-npm run dist    # crée l'installateur dans release/
-```
-
-### Structure
-
-```
-electron/   processus principal : bibliothèque, lecture, mises à jour
-src/        interface React et lecteur
-build/      icône de l'application
-.github/    compilation et publication automatiques
-```
-
-### Publier une version
-
-1. Augmentez `"version"` dans `package.json`, puis envoyez la modification sur GitHub.
-2. Dans **Actions > Publier NetFlin**, cliquez sur **Run workflow**.
-3. Dans **Releases**, vérifiez le brouillon et publiez-le.
-
-## Crédits
-
-This product uses the TMDB API but is not endorsed or certified by TMDB.
-
-La lecture et la conversion des vidéos reposent sur [FFmpeg](https://ffmpeg.org).
